@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-cream: #faf8f3;
+  --color-linen: #f2ede2;
+  --color-stone-line: #e2dacb;
+  --color-espresso: #171614;
+  --color-muted: #5d574f;
+  --color-sunshine: #f4c430;
+  --color-sunshine-deep: #dfa914;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-espresso);
+    scroll-padding-top: 84px;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Soft layered shadows matching editorial hospitality surface depth */
+.shadow-editorial {
+  box-shadow:
+    0 2px 6px rgba(23, 22, 20, 0.04),
+    0 18px 40px -18px rgba(23, 22, 20, 0.14);
+}
+
+.shadow-editorial-hover {
+  box-shadow:
+    0 4px 12px rgba(23, 22, 20, 0.06),
+    0 26px 52px -20px rgba(23, 22, 20, 0.2);
+}
+
+.shadow-floating {
+  box-shadow:
+    0 10px 30px -8px rgba(23, 22, 20, 0.24),
+    0 2px 8px rgba(23, 22, 20, 0.12);
+}
+
+/* Hero initial page-load entrance animations (compositor-only) */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-hero-rise {
+  animation: heroRise 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-rise-delay-1 {
+  animation: heroRise 700ms cubic-bezier(0.16, 1, 0.3, 1) 110ms both;
+}
+
+.animate-hero-rise-delay-2 {
+  animation: heroRise 700ms cubic-bezier(0.16, 1, 0.3, 1) 210ms both;
+}
+
+.animate-hero-media {
+  animation: heroScaleIn 900ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+}
+
+/* Scroll-triggered reveal animations via IntersectionObserver */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 720ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 720ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 {
+  transition-delay: 80ms;
+}
+
+.reveal-delay-2 {
+  transition-delay: 160ms;
+}
+
+.reveal-delay-3 {
+  transition-delay: 240ms;
+}
+
+/* Clean underline animation for nav links */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background-color: var(--color-sunshine-deep);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Welcome splash screen animations */
+.splash-curtain {
+  clip-path: inset(0 0 0 0);
+  transform: translateY(0);
+  transition:
+    transform 800ms cubic-bezier(0.76, 0, 0.24, 1),
+    clip-path 800ms cubic-bezier(0.76, 0, 0.24, 1),
+    opacity 500ms ease;
+}
+
+.splash-curtain.is-exiting {
+  transform: translateY(-100%);
+  clip-path: inset(0 0 100% 0);
+  pointer-events: none;
+}
+
+@keyframes splashFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splashAccentDraw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.splash-fade-mark {
+  animation: splashFadeUp 580ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
+}
+
+.splash-fade-greeting {
+  animation: splashFadeUp 580ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
+}
+
+.splash-fade-title {
+  animation: splashFadeUp 650ms cubic-bezier(0.16, 1, 0.3, 1) 220ms both;
+}
+
+.splash-fade-sub {
+  animation: splashFadeUp 600ms cubic-bezier(0.16, 1, 0.3, 1) 340ms both;
+}
+
+.splash-accent-line {
+  transform-origin: left center;
+  animation: splashAccentDraw 1650ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-hero-rise,
+  .animate-hero-rise-delay-1,
+  .animate-hero-rise-delay-2,
+  .animate-hero-media,
+  .splash-fade-mark,
+  .splash-fade-greeting,
+  .splash-fade-title,
+  .splash-fade-sub,
+  .splash-accent-line {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .splash-curtain {
+    transition: opacity 200ms ease !important;
+  }
+
+  .splash-curtain.is-exiting {
+    transform: none !important;
+    clip-path: inset(0 0 0 0) !important;
+    opacity: 0 !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .nav-link-underline::after {
+    transition: none !important;
+  }
+}
